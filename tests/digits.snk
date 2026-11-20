@@ -1,0 +1,21 @@
+
+def digits(number:int, base:int) -> int:
+    ds : int = 1
+    while base <= number:
+        print(number % base)
+        number = number // base
+        ds += 1
+    print(number)
+    return ds
+
+d2:int = digits(42,2)
+print("42 has", d2, "digits base 2.")
+print()
+d10:int = digits(42,10)
+print("42 has", d10, "digits base 10.")
+print()
+d7:int = digits(42,7)
+print("42 has", d7, "digits base 7.")
+print()
+d100:int = digits(42,100)
+print("42 has", d100, "digits base 100.")

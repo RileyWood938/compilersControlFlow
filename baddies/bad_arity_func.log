@@ -1,0 +1,2 @@
+./snki baddies/bad_arity_func.snk
+baddies/bad_arity_func.snk:3:7: Wrong number of arguments to `f`.

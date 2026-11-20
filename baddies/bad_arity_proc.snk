@@ -1,0 +1,4 @@
+def p(a : int, b : int):
+    print(a,b)
+p(8)
+

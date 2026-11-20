@@ -1,0 +1,4 @@
+def two_digit(tens:int, ones:int) -> int:
+    return 10 * tens + ones
+
+print(two_digit(3,7))

@@ -1,0 +1,17 @@
+
+def fib(n:int,indent:str) -> int:
+    print(indent + "Entering: " + str(n))
+    result:int = 0
+    if n < 2:
+        result = n
+    else:
+        result += fib(n-1,indent+"  ")
+        print(indent + "Middle:   " + str(n))
+        result += fib(n-2,indent+"  ")
+    print(indent + "Exiting:  " + str(n))
+    return result
+
+result : int = fib(10,"")
+print("The result is:")
+print(result)
+

@@ -1,0 +1,2 @@
+./snki baddies/bad_return.snk
+baddies/bad_return.snk:2:1: Unexpected return statement.

@@ -1,0 +1,2 @@
+./snki baddies/func_mismatch.snk
+baddies/func_mismatch.snk:6:11: Type mismatch. Saw `int` but expected `bool`.

@@ -1,0 +1,2 @@
+./snki baddies/bad_return_function.snk
+baddies/bad_return_function.snk:2:5: Return value does not line up with type.

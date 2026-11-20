@@ -1,0 +1,4 @@
+print("hello"+"goodbye")
+print("hello"+"")
+print(""+"goodbye")
+print(""+"")

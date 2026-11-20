@@ -1,0 +1,2 @@
+./snki baddies/bad_triple_compare_eq.snk
+baddies/bad_triple_compare_eq.snk:1:14: syntax error, unexpected ==

@@ -1,0 +1,2 @@
+./snki baddies/bad_scope.snk
+baddies/bad_scope.snk:5:7: Variable 'x' no longer in scope.

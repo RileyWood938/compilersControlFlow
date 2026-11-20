@@ -1,0 +1,5 @@
+print("hello")
+a : str = str(7)
+print("hello")
+print("hello"+str(7))
+print(str(7))

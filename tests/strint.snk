@@ -1,0 +1,2 @@
+print(str(int("42")))
+print(int(str(42)))

@@ -1,0 +1,2 @@
+s : str = input("Entry: ")
+print(s)

@@ -1,0 +1,2 @@
+./snki baddies/bad_no_return_function.snk
+baddies/bad_no_return_function.snk:2:5: Function body never returns.

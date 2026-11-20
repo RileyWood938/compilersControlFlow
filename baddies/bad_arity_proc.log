@@ -1,0 +1,2 @@
+./snki baddies/bad_arity_proc.snk
+baddies/bad_arity_proc.snk:3:1: Wrong number of arguments to `p`.

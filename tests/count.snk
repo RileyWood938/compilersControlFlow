@@ -1,0 +1,6 @@
+print("Hello, world!")
+count : int = 100
+while 0 < count:
+    print(count)
+    count -= 1
+print("Done.")

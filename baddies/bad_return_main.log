@@ -1,0 +1,2 @@
+./snki baddies/bad_return_main.snk
+baddies/bad_return_main.snk:2:1: Unexpected return within main script.

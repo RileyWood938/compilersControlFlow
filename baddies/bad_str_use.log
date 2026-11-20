@@ -1,0 +1,2 @@
+./snki baddies/bad_str_use.snk
+baddies/bad_str_use.snk:1:9: Wrong operand types for `+` operation.

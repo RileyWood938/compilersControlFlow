@@ -1,0 +1,4 @@
+def str_malloc(size:int) -> str:
+    s : str = &_str_buffer[_str_top];
+    _str_top += size + 1
+    

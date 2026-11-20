@@ -1,0 +1,2 @@
+./snki baddies/bad_times.snk
+baddies/bad_times.snk:1:15: Wrong operand types for `*` operation.

@@ -1,0 +1,9 @@
+print("hello" < "goodbye", "is", False)
+print("goodbye" < "hello", "is", True)
+print("hello" == "goodbye", "is", False)
+print("hello" == "hello", "is", True)
+print("hello" <= "goodbye", "is", False)
+print("goodbye" <= "hello", "is", True)
+print("hello" <= "goodbye", "is", False)
+print("hello" <= "hello", "is", True)
+

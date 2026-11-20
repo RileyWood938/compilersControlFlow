@@ -1,0 +1,24 @@
+def assert(b: bool, i: int):
+    if b:
+        pass
+    else:
+        print("Assertion " + str(i) + " failed.")
+
+assert(not 80 < 56, 1)
+assert(not 80 < 56 or False, 2)
+assert(not 80 < 56 or 0 < 1, 3)
+assert(not 80 < 56 and 0 < 1, 4)
+assert(not 80 < 56 and 0 == 0 or not 20 <= 30, 5)
+assert(4 == 4 or 1 == 5 or 1 == 6, 6)
+assert(4 == 4 and 1 == 1 and 6 == 6, 7)
+assert(1 + 2 + 3 == 6, 8)
+assert(1 - 2 + 3 == 2, 9)
+assert(1 * 2 * 3 == 6, 10)
+assert(1 == 0, 11)
+assert(1 == 1, 12)
+assert(2 == 4, 13)
+assert(2 == 0, 14)
+assert(False, 15)
+assert("Y" == "Y", 16)
+assert("N" == "Y", 17)
+assert("Np" == "Y", 18)

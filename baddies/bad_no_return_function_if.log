@@ -1,0 +1,2 @@
+./snki baddies/bad_no_return_function_if.snk
+baddies/bad_no_return_function_if.snk:1:22: syntax error, unexpected EOLN, expecting :

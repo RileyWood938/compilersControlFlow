@@ -1,0 +1,63 @@
+
+def random() -> int :
+    r : int = 42
+    print("(I'm quietly choosing the number "+str(r)+".)")
+    return r
+
+keepPlaying : bool = True
+wins : int = 0
+losses : int = 0
+while keepPlaying:
+    target : int = random()
+    print("*" * 8 + "GUESSING GAME" + 8 * "*")
+    print("-" * (8 + 13 + 8))
+    print()
+    print("I'm going to pick a number between 1 and 100.")
+    print("See if you can guess it!")
+    guess : int = int(input("Enter your first guess: "))
+    guesses : int = 5
+    while (0 < guesses) and (not (guess == target)):
+        if guess < target:
+            print("Too low! Guess again.")
+        else:
+            print("Too high! Guess again.")
+        print("You have " + str(guesses) + " left.")
+        last : bool = False
+        if (guesses == 1):
+            last = True
+        else:
+            pass
+        modifier : str = "next"
+        if last:
+            modifier = "last"
+        else:
+            pass
+        guess = int(input("Enter your "+modifier+" guess: "))
+        guesses -= 1
+    if guess == target:
+        print("Good job! That was my number.")
+        wins += 1
+    else:
+        print("Oh darn. My number was " + str(target) + ".")
+        print("That's too bad. Maybe you'll do better next time you play!")
+        losses += 1
+
+    play_again : str = input("Play again [Y/N]? ")
+    while (0 == len(play_again)) or (1 < len(play_again)) or (not ((play_again == "Y") or( play_again == "N"))):
+        play_again = input("Please enter Y or N: ")
+    keepPlaying = play_again == "Y"
+
+print("Thanks for playing!")
+padding1 : str = ""
+padding2 : str = ""
+len1 : int = len("Wins: ") + len(str(wins))
+len2 : int = len("Losses: ") + len(str(losses))
+if (len2 < len1):
+    padding2 = " " * (len1 - len2)
+else:
+    if (len1 < len2):
+        padding1 = " " * (len2 - len1)
+    else:
+        pass
+print("Wins: " + padding1 + str(wins))
+print("Losses: " + padding2 + str(losses))

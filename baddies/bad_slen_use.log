@@ -1,0 +1,2 @@
+./snki baddies/bad_slen_use.snk
+baddies/bad_slen_use.snk:1:17: Unknown function 'slen'.

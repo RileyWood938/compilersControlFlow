@@ -1,0 +1,2 @@
+./snki baddies/bad_pluseq.snk
+baddies/bad_pluseq.snk:2:3: Type mismatch for `+` operator.

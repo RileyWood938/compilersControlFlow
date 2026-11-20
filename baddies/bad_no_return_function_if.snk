@@ -1,0 +1,7 @@
+def f(x: int) -> bool
+    if x == 0:
+        return True
+    else:
+        pass
+
+print(f(8))

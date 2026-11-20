@@ -1,0 +1,14 @@
+def foo():
+    print("foo")
+
+hello : str = "hello"
+goodbye : str = "goodbye"
+print(hello,goodbye)
+s : str = hello
+print(s)
+s = s + hello
+print(s)
+s = s + hello
+print(s)
+s = s + goodbye * 4
+print(s,None,True)

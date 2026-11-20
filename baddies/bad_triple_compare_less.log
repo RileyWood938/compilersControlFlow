@@ -1,0 +1,2 @@
+./snki baddies/bad_triple_compare_less.snk
+baddies/bad_triple_compare_less.snk:1:13: syntax error, unexpected <

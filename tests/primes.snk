@@ -1,0 +1,39 @@
+def isqrt(n : int) -> int:
+    i : int = 0
+    while (i + 1) * (i + 1) <= n:
+        i += 1
+    return i
+
+def is_prime(n : int) -> bool:
+    if n < 2:
+        return False
+    else:
+        i : int = 2
+        while i < n:
+            if n % i == 0:
+                return False
+            else:
+                i += 1
+        return True
+
+def greet(who : str):
+    print("Hello", who+"!")
+    print("Welcome to the prime number lister.")
+
+def get_name() -> str:
+    return input("What is your name???? ")
+    
+def get_int(name : str, prompt : str) -> int:
+    s : str = "Okay, " + name + ("." * 3)
+    return int(input(s + prompt))
+
+name : str = get_name()
+greet(name)
+number : int = get_int(name, "Please enter a maximum value: ")
+count : int = 0
+while count < number:
+    count = count + 1
+    if is_prime(count):
+        print(count, "is prime.")
+    else:
+        pass

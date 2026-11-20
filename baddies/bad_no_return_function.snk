@@ -1,0 +1,4 @@
+def f(x:int) -> bool:
+    pass
+
+print(f(8))

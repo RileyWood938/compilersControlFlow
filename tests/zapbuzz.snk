@@ -1,0 +1,30 @@
+def div7(n:int) -> bool:
+    return ((n % 7) == 0)
+    
+def has3(n:int) -> bool:
+    while 10 < n:
+        if n % 10 == 3:
+            return True
+        else:
+            n = n // 10
+    return n % 10 == 3
+
+def zapbuzz(n:int):
+    h3 : bool = has3(n)
+    d7 : bool = div7(n)
+    if h3 and d7:
+        print("zap","buzz")
+    else:
+        if h3:
+            print("zap")
+        else:
+            if d7:
+                print("buzz")
+            else:
+                print(n)
+zapbuzz(35)
+zapbuzz(130)
+zapbuzz(14)
+zapbuzz(6)
+
+

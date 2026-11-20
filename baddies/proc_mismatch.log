@@ -1,0 +1,2 @@
+./snki baddies/proc_mismatch.snk
+baddies/proc_mismatch.snk:6:11: Type mismatch. Saw `int` but expected `bool`.
