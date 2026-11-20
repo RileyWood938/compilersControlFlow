@@ -1,0 +1,10 @@
+snek-bison.tab.hh
+location.hh
+position.hh
+stack.hh
+snek-bison.tab.cc
+snek-bison.output
+*~
+*.o
+snek-flex.cc
+snkc
