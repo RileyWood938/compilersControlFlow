@@ -8,28 +8,31 @@
 Flow::Flow(Inst_vec vec){
     vec = vec;
 
-    Node_map nodeMap = new Node_map();
-    head = nodeFromLoc(findLbl("main"), nodeMap);
-    createGraph(nodeMap, nullptr, head);
+    std::shared_ptr<Node_map> nodeMap = std::shared_ptr<Node_map>(new Node_map());
+    head = nodeFromLoc(findLabel("main"), *nodeMap);
+    createGraph(*nodeMap, nullptr, head);
 }
 
 void Flow::createGraph(Node_map nodeMap, Node_ptr returnNode, Node_ptr currentNode){
+    std::string label;
+    Node_ptr nextNode;
+    std::shared_ptr<Node_map> functionMap; //might be bad? idk
 
-    switch(currentNode->getEnd()->getType()){
+    switch(currentNode->getEnd(vec)->getType()){
       case Cll:
         
         //create node following CLL (the return location)
-        Node_ptr nextNode = nodeFromLoc((currentNode->end)+1, nodeMap);
+        nextNode = nodeFromLoc((currentNode->end)+1, nodeMap);
         
         //create graph for the function call
-        std::string label = dynamic_cast<std::shared_ptr<CLL>>(currentNode->getEnd())->lbl;
-        Node_map functionMap = new Node_map();
-        create_child(label, functionMap, currentNode, nextNode);
+        label = std::dynamic_pointer_cast<CLL>(currentNode->getEnd(vec))->lbl;
+        functionMap = std::shared_ptr<Node_map>(new Node_map());
+        createChild(label, *functionMap, currentNode, nextNode);
 
        break;
 
       case Jmp:
-        std::string label = dynamic_cast<std::shared_ptr<JMP>>(currentNode->getEnd())->lbl;
+        label = std::dynamic_pointer_cast<JMP>(currentNode->getEnd(vec))->lbl;
         createChild(label, nodeMap, currentNode, returnNode);
         
         break;
@@ -37,17 +40,17 @@ void Flow::createGraph(Node_map nodeMap, Node_ptr returnNode, Node_ptr currentNo
       case Bra:
         
         //create true child
-        std::string label = dynamic_cast<std::shared_ptr<BRA>>(currentNode->getEnd())->lblt;
+        label = std::dynamic_pointer_cast<BRA>(currentNode->getEnd(vec))->lblt;
         createChild(label, nodeMap, currentNode, returnNode);
         //create false child
-        label = dynamic_cast<std::shared_ptr<BRA>>(currentNode->getEnd())->lblf;
+        label = std::dynamic_pointer_cast<BRA>(currentNode->getEnd(vec))->lblf;
         createChild(label, nodeMap, currentNode, returnNode);
         break;
 
       case Brz:
-        std::string label = dynamic_cast<std::shared_ptr<BRZ>>(currentNode->getEnd())->lblt;
+        label = std::dynamic_pointer_cast<BRZ>(currentNode->getEnd(vec))->lblt;
         createChild( label, nodeMap, currentNode, returnNode);
-        label = dynamic_cast<std::shared_ptr<BRZ>>(currentNode->getEnd())->lblf;
+        label = std::dynamic_pointer_cast<BRZ>(currentNode->getEnd(vec))->lblf;
         createChild( label, nodeMap, currentNode, returnNode);
         break;
 
@@ -59,20 +62,20 @@ void Flow::createGraph(Node_map nodeMap, Node_ptr returnNode, Node_ptr currentNo
         break;
 
       case Other:
-        Node_ptr nextNode = nodeFromLoc(currentNode->end+1, nodeMap);
+        nextNode = nodeFromLoc(currentNode->end+1, nodeMap);
         currentNode->children.push_back(nextNode);
         nextNode->parents.push_back(currentNode);
         createGraph( nodeMap, returnNode, nextNode);
       break;
 
       default:
-        throw runtime_error("somehow got a node to end on something weird");
+        throw std::runtime_error("somehow got a node to end on something weird");
     }
 
 }
 
 Node_ptr Flow::createChild(std::string label, Node_map &nodeMap, Node_ptr currentNode, Node_ptr returnNode){
-      Node_ptr child = nodeFromLoc(findLbl(lbl), nodeMap);
+      Node_ptr child = nodeFromLoc(findLabel(label), nodeMap);
       child->parents.push_back(currentNode);  
       currentNode->children.push_back(child);
       createGraph( nodeMap, returnNode, child);
@@ -87,8 +90,8 @@ Node_ptr Flow::nodeFromLoc(int loc, Node_map &map){
     std::string label = "";
     if (vec[loc]->getType() == Lbl){
 
-      label = dynamic_cast<std::shared_ptr<LBL>>(vec[loc])->lbl;
-      if(map.contains(label)){
+      label = std::dynamic_pointer_cast<LBL>(vec[loc])->lbl;
+      if(map.count(label)){
           return map[label];
       }
 
@@ -105,7 +108,7 @@ Node_ptr Flow::nodeFromLoc(int loc, Node_map &map){
         i--;
     }
     
-    Node_ptr newNode== new Node_ptr {new Node {loc, i}};
+    Node_ptr newNode = Node_ptr(new Node {loc, i});
     
     //if the node starts with a label but was not in the map, add it to the map
     if(label != ""){
@@ -117,8 +120,8 @@ Node_ptr Flow::nodeFromLoc(int loc, Node_map &map){
 
 int Flow::findLabel(std::string label){
     for(int i = 0; i<vec.size(); i++){
-        if(vec[i]->getType() == LBL){
-            if(dynamic_cast<std::shared_ptr<LBL>>(vec[i])->lbl == label){
+        if(vec[i]->getType() == Lbl){
+            if(std::dynamic_pointer_cast<LBL>(vec[i])->lbl == label){
                 return i;
             }
         }

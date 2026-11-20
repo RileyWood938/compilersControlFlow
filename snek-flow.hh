@@ -16,12 +16,18 @@ typedef std::vector<Node_ptr> Node_vec;
 typedef std::map<std::string, Node_ptr> Node_map;
 
 class Flow {
+public:
   Node_ptr head;
   Inst_vec vec;
   Flow(Inst_vec vec);
+  void createGraph(Node_map nodeMap, Node_ptr returnNode, Node_ptr currentNode);
+  Node_ptr createChild(std::string label, Node_map &nodeMap, Node_ptr currentNode, Node_ptr returnNode);
+  Node_ptr nodeFromLoc(int loc, Node_map &map);
+  int findLabel(std::string label);
 };
 
 class Node{
+public:
   int start;
   int end;
   Node_vec parents;
