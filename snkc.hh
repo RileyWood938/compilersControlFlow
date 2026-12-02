@@ -58,6 +58,7 @@ namespace Snek {
         void check(void);
         void compile(void);
         void dump(bool pretty);
+        void flow(void);
         void set(Prgm_ptr prgm) { program = prgm; }
         std::string src_name;
     private:
@@ -65,6 +66,7 @@ namespace Snek {
         Prgm_ptr    program = nullptr;
         Lexer_ptr   lexer = nullptr;
         Parser_ptr  parser  = nullptr;
+        std::shared_ptr<Flow> flowGraph = nullptr;
     };
 
 }

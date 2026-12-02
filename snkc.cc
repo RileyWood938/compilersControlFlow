@@ -6,6 +6,7 @@
 #include "snek-flex.hh"
 #include "snek-bison.tab.hh"
 #include "snek-util.hh"
+#include "snek-flow.hh"
 #include "snkc.hh"
 
 //
@@ -97,6 +98,11 @@ void Snek::Driver::dump(bool pretty) {
     }
 }
 
+void Snek::Driver::flow(){
+  flowGraph =  std::shared_ptr<Flow> {  new Flow(program->main_code)};
+    
+}
+
 // extract_filename(argc.argv)
 //
 // Gets the name+path of the Snek source file in a not particularly
@@ -149,6 +155,10 @@ int main(int argc, char** argv) {
             std::cerr << se.what() << std::endl;
 
         } 
+std::printf("starting flow\n");
+            snek.flow();
+std::printf("done with flow\n");
+
     } else {
         //
         // Give basic command line help.
